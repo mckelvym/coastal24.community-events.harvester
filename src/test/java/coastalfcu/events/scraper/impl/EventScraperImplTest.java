@@ -1,6 +1,7 @@
 package coastalfcu.events.scraper.impl;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
@@ -10,6 +11,7 @@ import coastalfcu.events.config.ScraperConfiguration;
 import coastalfcu.events.config.impl.ScraperConfigurationImpl;
 import coastalfcu.events.domain.EventItem;
 import coastalfcu.events.parser.EventParser;
+import coastalfcu.events.scraper.ScrapeException;
 import coastalfcu.events.webdriver.PageLoader;
 import java.time.LocalDate;
 import java.util.List;
@@ -72,10 +74,11 @@ class EventScraperImplTest {
     }
 
     @Test
-    void scrapeEventsReturnsEmptyListWhenPageLoadFails() {
+    void scrapeEventsThrowsWhenPageLoadFails() {
         when(pageLoader.loadPage(anyString(), anyString()))
             .thenThrow(new IllegalStateException("boom"));
 
-        assertThat(scraper.scrapeEvents(Set.of())).isEmpty();
+        assertThatThrownBy(() -> scraper.scrapeEvents(Set.of()))
+            .isInstanceOf(ScrapeException.class);
     }
 }
