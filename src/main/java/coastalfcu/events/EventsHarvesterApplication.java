@@ -73,7 +73,7 @@ public final class EventsHarvesterApplication {
                 LOG.info("Harvesting completed successfully");
             }
         } catch (Exception ex) {
-            LOG.error("Error loading existing GUIDs", ex);
+            LOG.error("Harvesting FAILED", ex);
             System.exit(1);
         }
     }
